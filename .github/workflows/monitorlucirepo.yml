@@ -37,10 +37,10 @@ jobs:
         id: get-luci
         run: |
           LATEST_LUCI_COMMIT=$(curl -s -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/pymumu/luci-app-smartdns/commits/master \
+            https://api.github.com/repos/smartdns/luci-app-smartdns/commits/master \
             | jq -r '.sha // empty')
           if [ -z "$LATEST_LUCI_COMMIT" ]; then
-            echo "Failed to fetch latest commit from pymumu/luci-app-smartdns" >&2
+            echo "Failed to fetch latest commit from smartdns/luci-app-smartdns" >&2
             exit 1
           fi
           echo "LATEST_LUCI_COMMIT=$LATEST_LUCI_COMMIT" >> $GITHUB_ENV

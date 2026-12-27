@@ -44,9 +44,9 @@ jobs:
       - name: Get latest commit SHA from smartdns-webui repo
         run: |
           LATEST_WEBUI_COMMIT=$(curl -s -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/pymumu/smartdns-webui/commits/main | jq -r '.sha // empty')
+            https://api.github.com/repos/smartdns/smartdns-webui/commits/main | jq -r '.sha // empty')
           if [ -z "$LATEST_WEBUI_COMMIT" ]; then
-            echo "No valid commit SHA from pymumu/smartdns-webui, use current"
+            echo "No valid commit SHA from smartdns/smartdns-webui, use current"
             echo "LATEST_WEBUI_COMMIT=${{ env.CURRENT_WEBUI_VERSION }}" >> $GITHUB_ENV
           else
             echo "LATEST_WEBUI_COMMIT=$LATEST_WEBUI_COMMIT" >> $GITHUB_ENV

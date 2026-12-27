@@ -37,13 +37,13 @@ jobs:
           }
 
           if ! smartdns_commit=$(get_commit \
-            https://api.github.com/repos/pymumu/smartdns/commits/master); then
+            https://api.github.com/repos/smartdns/smartdns/commits/master); then
             echo "::error::Failed to fetch a valid SmartDNS commit SHA."
             exit 1
           fi
 
           if ! webui_commit=$(get_commit \
-            https://api.github.com/repos/pymumu/smartdns-webui/commits/main); then
+            https://api.github.com/repos/smartdns/smartdns-webui/commits/main); then
             echo "::warning::Could not fetch the WebUI commit SHA. Keeping the current WebUI version."
             webui_commit=
           fi

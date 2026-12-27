@@ -140,7 +140,7 @@ jobs:
           docker exec sdk-build-${{ matrix.arch }} sh -c "rm -rf feeds/packages/net/smartdns"
           docker exec sdk-build-${{ matrix.arch }} sh -c "rm -rf feeds/luci/applications/luci-app-smartdns"
           docker exec sdk-build-${{ matrix.arch }} sh -c "git clone https://github.com/xianren78/openwrt-smartdns.git feeds/packages/net/smartdns"
-          docker exec sdk-build-${{ matrix.arch }} sh -c "git clone https://github.com/pymumu/luci-app-smartdns.git feeds/luci/applications/luci-app-smartdns"
+          docker exec sdk-build-${{ matrix.arch }} sh -c "git clone https://github.com/smartdns/luci-app-smartdns.git feeds/luci/applications/luci-app-smartdns"
           docker exec sdk-build-${{ matrix.arch }} sh -c "./scripts/feeds install -f smartdns"
           docker exec sdk-build-${{ matrix.arch }} sh -c "./scripts/feeds install -f luci-app-smartdns"
 
@@ -355,7 +355,7 @@ jobs:
 
           # 容错函数：仅当最新 commit 距当前 <= 24h 才写入；失败则 Warning 并跳过
           append_repo_commit_if_fresh() {
-            local repo="$1"      # e.g. pymumu/smartdns
+            local repo="$1"      # e.g. smartdns/smartdns
             local branch="$2"    # e.g. master / main
             local label="$3"     # e.g. Smartdns
 
@@ -402,9 +402,9 @@ jobs:
           }
 
           # 三个仓库分别检查并按需写入
-          append_repo_commit_if_fresh "pymumu/smartdns" "master" "Smartdns"
-          append_repo_commit_if_fresh "pymumu/smartdns-webui" "main" "Smartdns-webui"
-          append_repo_commit_if_fresh "pymumu/luci-app-smartdns" "master" "luci-app-smartdns"
+          append_repo_commit_if_fresh "smartdns/smartdns" "master" "Smartdns"
+          append_repo_commit_if_fresh "smartdns/smartdns-webui" "main" "Smartdns-webui"
+          append_repo_commit_if_fresh "smartdns/luci-app-smartdns" "master" "luci-app-smartdns"
 
           echo "status=success" >> $GITHUB_OUTPUT
 
