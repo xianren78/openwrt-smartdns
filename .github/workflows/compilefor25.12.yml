@@ -86,7 +86,7 @@ jobs:
 
       - name: Pull OpenWrt SDK Docker image
         run: |
-          docker pull ghcr.io/openwrt/sdk:${{ matrix.docker_tag }}-25.12.5
+          docker pull ghcr.io/openwrt/sdk:${{ matrix.docker_tag }}-25.12.7
 
       - name: Create and start SDK container
         run: |
@@ -103,7 +103,7 @@ jobs:
             --user root \
             --name sdk-build-${{ matrix.arch }} \
             -v ${{ github.workspace }}:/workspace \
-            ghcr.io/openwrt/sdk:${{ matrix.docker_tag }}-25.12.5 \
+            ghcr.io/openwrt/sdk:${{ matrix.docker_tag }}-25.12.7 \
             sleep infinity
 
           docker start sdk-build-${{ matrix.arch }}
